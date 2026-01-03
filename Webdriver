@@ -1,0 +1,51 @@
+Difference between driver.get() and driver.navigate() commands
+driver.get()
+Purpose used to Opens the Url and loads a page.
+Does not expose navigation control and internally waits until page is fully loaded.
+driver.navigate()
+Purpose is to Provides browser navigation actions
+Can be used to back and forward.
+Works with browser history.
+Write a program to check if the website landed successfully using title of that website. Write a logic to display PASS or FAIL based on title.
+package selepractice;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class Drivercmds {
+
+	public static void main(String[] args) throws InterruptedException  {
+WebDriver driver=new ChromeDriver();
+driver.get("https://www.google.com");
+		String expectedtitle= "Google";
+		String actualtitle= driver.getTitle();
+Thread.sleep(2000);
+if(actualtitle.equals(expectedtitle)) {
+			System.out.println("Pass: Website landed");
+		}else {
+			System.out.println("Fail: Website not landed");
+		System.out.println("Expected Title: " + expectedtitle);
+        System.out.println("Actual Title: " + actualtitle);
+	}
+
+}}
+Write a program to check whether page https://www.demoblaze.com/ contains "Nexus 6" based on pagesource.
+package selepractice;
+
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.WebDriver;
+
+public class Selepractice {
+
+	public static void main(String[] args)  {
+WebDriver driver =new ChromeDriver();
+		driver.get("https://www.demoblaze.com/");
+		String pageSource = driver. getPageSource();
+		String expectedText = "Nexus 6";
+		System.out.println(pageSource);
+		boolean src = pageSource.contains("Nexus 6");
+		System.out.println("Sourcecode has Nexus 6:  "+src);
+	}
+	
+
+}
